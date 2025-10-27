@@ -23,7 +23,7 @@
         @endif
 
 
-        {{-- <!-- Wishlist -->
+         <!-- Wishlist -->
         <div class="product_wishlist">
             <a href="wishlist.html"><i class="icofont-heart"></i></a>
         </div>
@@ -31,7 +31,7 @@
         <!-- Compare -->
         <div class="product_compare">
             <a href="compare.html"><i class="icofont-exchange"></i></a>
-        </div> --}}
+        </div>
 
 
 
@@ -40,13 +40,13 @@
     <!-- Product Description -->
     <div class="product_description">
         <!-- Add to cart -->
-        {{-- <div class="product_add_to_cart">
-            <a href="#"><i class="icofont-shopping-cart"></i> Add to Cart</a>
-        </div> --}}
+        <div class="product_add_to_cart">
+            <a href="#"><i class="icofont-eye-alt"></i> Quick View</a>
+        </div> 
 
         <!-- Quick View -->
         <div class="product_quick_view">
-            <a href="{{ route('product-details', ['id' => $item->id]) }}"><i class="icofont-eye-alt"></i>
+            <a href="{{ route('product-details', ['id' => $item->id]) }}"><i class="icofont-shopping-cart"></i>
                 View Details</a>
         </div>
 

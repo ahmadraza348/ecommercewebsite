@@ -3,12 +3,15 @@
     <div class="top-header-area">
         <div class="container h-100">
             <div class="row h-100 align-items-center">
-                <div class="col-6">
+                <div class="col-12">
                     <div class="welcome-note">
                         <span class="popover--text" data-toggle="popover"
                             data-content="Welcome to Bigshop ecommerce template."><i
                                 class="icofont-info-square"></i></span>
-                        <span class="text">Most Welcome to Raza Ecommerce Store</span>
+                        <!-- <span class="text"> -->
+                            <marquee behavior="" direction="">Welcome to Raza Ecommerce Store</marquee>
+                             
+                            <!-- </span> -->
                     </div>
                 </div>
 
@@ -48,8 +51,9 @@
 
 
                                 <li>
-                                    <a href="#">Categories</a>
-                                    <ul class="dropdown">
+                                    <!-- <a href="#">Categories</a>
+                                    <ul class="dropdown"> -->
+                                        @if($front_categories->isNotEmpty())
                                         @foreach ($front_categories as $categoryItem)
                                             <li>
                                                 <a href="{{ route('shop', ['categorySlug' => $categoryItem->slug]) }}">
@@ -83,14 +87,11 @@
                                                 @endif
                                             </li>
                                         @endforeach
-                                    </ul>
+                                        @endif
+                                    <!-- </ul> -->
                                 </li>
 
-                                <li><a href="{{ route('blog.show') }}">Blogs</a>
-                                </li>
-                                <li><a href="{{ route('faqs') }}"> FAQs</a></li>
-
-                                <li><a href="{{ route('contact') }}">Contact</a></li>
+                              
                             </ul>
                         </div>
                     </div>

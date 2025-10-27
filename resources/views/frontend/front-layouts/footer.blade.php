@@ -2,8 +2,8 @@
     <div class="container">
         <div class="row">
             <!-- Single Footer Area -->
-            <div class="col-12 col-sm-6 col-md-5 col-lg-4 col-xl-3">
-                <div class="single_footer_area mb-100">
+            <div class="col-12 col-sm-6 col-md-5 col-lg-4 col-xl-4">
+                <div class="single_footer_area mb-50">
                     <div class="footer_heading mb-4">
                         <h6>Contact Us</h6>
                     </div>
@@ -50,8 +50,8 @@
             </div>
 
             <!-- Single Footer Area -->
-            <div class="col-12 col-sm-6 col-md col-lg-4 col-xl-2">
-                <div class="single_footer_area mb-100">
+            <!-- <div class="col-12 col-sm-6 col-md col-lg-4 col-xl-2">
+                <div class="single_footer_area mb-50">
                     <div class="footer_heading mb-4">
                         <h6>Information</h6>
                     </div>
@@ -64,41 +64,41 @@
                         <li><a href="#"><i class="icofont-rounded-right"></i> Delivary Info</a></li>
                     </ul>
                 </div>
-            </div>
+            </div> -->
 
             <!-- Single Footer Area -->
-            <div class="col-12 col-sm-6 col-md col-lg-4 col-xl-2">
-                <div class="single_footer_area mb-100">
-                    <div class="footer_heading mb-4">
-                        <h6>Account</h6>
-                    </div>
-                    <ul class="footer_widget_menu">
-                        <li><a href="#"><i class="icofont-rounded-right"></i> Product Support</a></li>
-                        <li><a href="#"><i class="icofont-rounded-right"></i> Terms &amp; Conditions</a></li>
-                        <li><a href="#"><i class="icofont-rounded-right"></i> Help</a></li>
-                        <li><a href="#"><i class="icofont-rounded-right"></i> Payment Method</a></li>
-                        <li><a href="#"><i class="icofont-rounded-right"></i> Affiliate Program</a></li>
-                        <li><a href="#"><i class="icofont-rounded-right"></i> Privacy Policy</a></li>
-                    </ul>
-                </div>
-            </div>
+    
 
             <!-- Single Footer Area -->
             <div class="col-12 col-sm-6 col-md-5 col-lg-4 col-xl-2">
-                <div class="single_footer_area mb-100">
+                <div class="single_footer_area mb-50">
                     <div class="footer_heading mb-4">
-                        <h6>Pages</h6>
+                        <h6>Useful Links</h6>
                     </div>
                     <ul class="footer_widget_menu">
                         <li><a href="{{ url('/') }}"><i class="icofont-rounded-right"></i> Home</a></li>
                         <li><a href="{{ route('shop') }}"><i class="icofont-rounded-right"></i> Shop</a></li>
+                        <li><a href="{{ route('blog.show') }}"><i class="icofont-rounded-right"></i> Blogs</a></li>
                         <li><a href="{{ route('contact') }}"><i class="icofont-rounded-right"></i> Contact</a></li>
-                        <li><a href="{{ route('faqs') }}"><i class="icofont-rounded-right"></i>FAQs</a></li>
-
+                        
                     </ul>
                 </div>
             </div>
-
+            
+            
+            <div class="col-12 col-sm-6 col-md col-lg-4 col-xl-3">
+                <div class="single_footer_area mb-50">
+                    <div class="footer_heading mb-4">
+                        <h6>Quick Links</h6>
+                    </div>
+                    <ul class="footer_widget_menu">
+                        <li><a href="#"><i class="icofont-rounded-right"></i>  Support</a></li>
+                        <li><a href="#"><i class="icofont-rounded-right"></i> Terms &amp; Conditions</a></li>
+                        <li><a href="#"><i class="icofont-rounded-right"></i> Privacy Policy</a></li>
+                        <li><a href="{{ route('faqs') }}"><i class="icofont-rounded-right"></i>FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
             <!-- Single Footer Area -->
             <div class="col-12 col-md-7 col-lg-8 col-xl-3">
 
@@ -119,7 +119,7 @@
                         </form>
                     </div>
                 </div>
-                <div class="single_footer_area mb-100">
+                <!-- <div class="single_footer_area mb-50">
                     <div class="footer_heading mb-4">
                         <h6>Download our Mobile Apps</h6>
                     </div>
@@ -129,7 +129,7 @@
                         <a href="#"><img src="{{ asset('front-theme/img/core-img/app-store.png') }}"
                                 alt="Apple Store"></a>
                     </div>
-                </div>
+                </div> -->
             </div>
         </div>
     </div>

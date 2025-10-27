@@ -38,15 +38,11 @@
     </section>
     <!-- Welcome Slides Area -->
 
-
-
-
-
     <!-- Top Catagory Area -->
-    <div class="top_catagory_area mt-50 clearfix">
+    <div class="top_catagory_area mt-20 clearfix">
         <div class="container">
             <div class="row">
-                <!-- Single Catagory -->
+                
                 <div class="col-12 col-md-4">
                     <div class="single_catagory_area mt-50">
                         <a href="#">
@@ -55,7 +51,7 @@
                     </div>
                 </div>
 
-                <!-- Single Catagory -->
+                
                 <div class="col-12 col-md-4">
                     <div class="single_catagory_area mt-50">
                         <a href="#">
@@ -64,7 +60,7 @@
                     </div>
                 </div>
 
-                <!-- Single Catagory -->
+                
                 <div class="col-12 col-md-4">
                     <div class="single_catagory_area mt-50">
                         <a href="#">
@@ -76,6 +72,102 @@
         </div>
     </div>
     <!-- Top Catagory Area -->
+
+    <!-- Best Rated/Onsale/Top Sale Product Area -->
+    @if ($featured_category->isNotEmpty())
+        <section class="best_rated_onsale_top_sellares my-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="section_heading new_arrivals">
+                            <h5>Featured Categories</h5>
+                        </div>
+                        <div class="tabs_area">
+                            <!-- Tabs -->
+                            <ul class="nav nav-tabs" role="tablist" id="product-tab">
+                                @foreach ($featured_category as $category_tab)
+                                    <li class="nav-item">
+                                        <a href="#{{ $category_tab->slug }}"
+                                            class="nav-link {{ $loop->index == 0 ? 'show active' : '' }}" data-toggle="tab"
+                                            role="tab">
+                                            {{ $category_tab->name }}
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                            <div class="tab-content">
+                                @foreach ($featured_category as $category_tab)
+                                    <div role="tabpanel" style="display: none;"
+                                        class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}"
+                                        id="{{ $category_tab->slug }}">
+                                        @foreach ($category_tab->products()->where('status', 1)->take(6)->get() as $product)
+                                            <div class="col-12 col-sm-6 col-lg-4">
+                                                <div class="single_top_sellers">
+                                                    <div class="top_seller_image">
+                                                        <img src="{{ asset('storage/' . $product->front_image) }}"
+                                                            alt="Top-Sellers">
+                                                    </div>
+                                                    <div class="top_seller_desc">
+                                                        <h5>{{ $product->name }}</h5>
+                                                        <h6>${{ $product->current_price }}
+                                                            <span>${{ $product->previous_price }}</span>
+                                                        </h6>
+                                                        <!-- <div class="top_seller_product_rating mb-15">
+                                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                                            <i class="fa fa-star" aria-hidden="true"></i>
+                                                        </div> -->
+
+                                                        <!-- Info -->
+                                                        <div
+                                                            class="ts-seller-info mt-3 d-flex align-items-center justify-content-between">
+                                                            <!-- Add to cart -->
+                                                            <div class="ts_product_add_to_cart">
+                                                                <a href="#" data-toggle="tooltip"
+                                                                    data-placement="top" title="Add To Cart"><i
+                                                                        class="icofont-shopping-cart"></i></a>
+                                                            </div> 
+
+                                                            <!-- Wishlist -->
+                                                            <div class="ts_product_wishlist">
+                                                                <a href="wishlist.html" data-toggle="tooltip"
+                                                                    data-placement="top" title="Wishlist"><i
+                                                                        class="icofont-heart"></i></a>
+                                                            </div>
+
+                                                            <!-- Compare -->
+                                                            <div class="ts_product_compare">
+                                                                <a href="compare.html" data-toggle="tooltip"
+                                                                    data-placement="top" title="Compare"><i
+                                                                        class="icofont-exchange"></i></a>
+                                                            </div> 
+
+                                                            <!-- Quick View -->
+                                                            <div class="ts_product_quick_view">
+                                                                <a
+                                                                    href="{{ route('product-details', ['id' => $product->id]) }}"><i
+                                                                        class="icofont-eye-alt"></i></a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                @endforeach
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endif
+    <!-- Best Rated/Onsale/Top Sale Product Area -->
+
+
 
 
 
@@ -179,99 +271,7 @@
 
 
 
-    <!-- Best Rated/Onsale/Top Sale Product Area -->
-    @if ($featured_category->isNotEmpty())
-        <section class="best_rated_onsale_top_sellares mb-5">
-            <div class="container">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="section_heading new_arrivals">
-                            <h5>Featured Categories</h5>
-                        </div>
-                        <div class="tabs_area">
-                            <!-- Tabs -->
-                            <ul class="nav nav-tabs" role="tablist" id="product-tab">
-                                @foreach ($featured_category as $category_tab)
-                                    <li class="nav-item">
-                                        <a href="#{{ $category_tab->slug }}"
-                                            class="nav-link {{ $loop->index == 0 ? 'show active' : '' }}" data-toggle="tab"
-                                            role="tab">
-                                            {{ $category_tab->name }}
-                                        </a>
-                                    </li>
-                                @endforeach
-                            </ul>
-                            <div class="tab-content">
-                                @foreach ($featured_category as $category_tab)
-                                    <div role="tabpanel" style="display: none;"
-                                        class="tab-pane fade {{ $loop->index == 0 ? 'show active' : '' }}"
-                                        id="{{ $category_tab->slug }}">
-                                        @foreach ($category_tab->products()->where('status', 1)->take(6)->get() as $product)
-                                            <div class="col-12 col-sm-6 col-lg-4">
-                                                <div class="single_top_sellers">
-                                                    <div class="top_seller_image">
-                                                        <img src="{{ asset('storage/' . $product->front_image) }}"
-                                                            alt="Top-Sellers">
-                                                    </div>
-                                                    <div class="top_seller_desc">
-                                                        <h5>{{ $product->name }}</h5>
-                                                        <h6>${{ $product->current_price }}
-                                                            <span>${{ $product->previous_price }}</span>
-                                                        </h6>
-                                                        <div class="top_seller_product_rating mb-15">
-                                                            <i class="fa fa-star" aria-hidden="true"></i>
-                                                            <i class="fa fa-star" aria-hidden="true"></i>
-                                                            <i class="fa fa-star" aria-hidden="true"></i>
-                                                            <i class="fa fa-star" aria-hidden="true"></i>
-                                                            <i class="fa fa-star" aria-hidden="true"></i>
-                                                        </div>
 
-                                                        <!-- Info -->
-                                                        <div
-                                                            class="ts-seller-info mt-3 d-flex align-items-center justify-content-between">
-                                                            <!-- Add to cart -->
-                                                            {{-- <div class="ts_product_add_to_cart">
-                                                                <a href="#" data-toggle="tooltip"
-                                                                    data-placement="top" title="Add To Cart"><i
-                                                                        class="icofont-shopping-cart"></i></a>
-                                                            </div> --}}
-
-                                                            {{-- <!-- Wishlist -->
-                                                            <div class="ts_product_wishlist">
-                                                                <a href="wishlist.html" data-toggle="tooltip"
-                                                                    data-placement="top" title="Wishlist"><i
-                                                                        class="icofont-heart"></i></a>
-                                                            </div>
-
-                                                            <!-- Compare -->
-                                                            <div class="ts_product_compare">
-                                                                <a href="compare.html" data-toggle="tooltip"
-                                                                    data-placement="top" title="Compare"><i
-                                                                        class="icofont-exchange"></i></a>
-                                                            </div> --}}
-
-                                                            <!-- Quick View -->
-                                                            <div class="ts_product_quick_view">
-                                                                <a
-                                                                    href="{{ route('product-details', ['id' => $product->id]) }}"><i
-                                                                        class="icofont-eye-alt"></i></a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        @endforeach
-                                    </div>
-                                @endforeach
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    @endif
-    <!-- Best Rated/Onsale/Top Sale Product Area -->
 
     <!-- Offer Area -->
     <section class="offer_area">

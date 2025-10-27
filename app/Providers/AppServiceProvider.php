@@ -33,7 +33,7 @@ class AppServiceProvider extends ServiceProvider
             $user_cart = Cart::where('session_id', $session_id)->get();
             $total_price = $user_cart->sum('pro_price');
             $data['category'] = Category::where('status', '0')->get(); //for admin
-            $data['front_categories'] = Category::where('status', '1')->get(); //for frontend
+            $data['front_categories'] = Category::where('status', '1')->limit(4)->get(); //for frontend
             $setting = Setting::first();
             $data['admin'] = Auth::guard('admin')->user();
 
